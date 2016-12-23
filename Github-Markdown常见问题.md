@@ -5,6 +5,7 @@ Github Flavored Markdown语法存在以下问题：
 ```bash
 <p align="center">
 <img src="image/your_image.png">
+图1. image_name
 </p>
 ```
 - latex公式渲染方法：采用chrome插件[GitHub with MathJax](https://chrome.google.com/webstore/detail/github-with-mathjax/ioemnmodlmafdkllaclgeombjnmnbima)。

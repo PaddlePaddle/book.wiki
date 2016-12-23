@@ -4,7 +4,7 @@ Github Flavored Markdown语法存在以下问题：
 - 图片居中方法：不要用markdown的图片语法，但可以用css。
 ```bash
 <p align="center">
-<img src="image/your_image.png">
+<img src="image/your_image.png"><br/>
 图1. image_name
 </p>
 ```

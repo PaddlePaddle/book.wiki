@@ -38,7 +38,7 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
     `chmod 400 $filename`. 
   
 
-3. Use the ssh command to connect to the instance with the ip address provided. For example, if the ip address is `10.254.142.33`,
+3. Use the ssh command to connect to the instance with the IP address provided. For example, if the IP address is `10.254.142.33`,
 
     `ssh -i hackmit-paddlepaddle-1.pem ubuntu@10.254.142.33`
 

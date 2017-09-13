@@ -36,8 +36,8 @@ or other filenames using
 https://github.com/PaddlePaddle/book/wiki/PaddlePaddle-Book-pretrained-model
 
 ## End-to-End Mnist Demo
-The code and the documentation for this portion lives on https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md
+The code and the documentation for this portion lives [here](https://github.com/PaddlePaddle/book/tree/develop/mnist-client).
 
 ## PaddlePaddle Inference Server Example
 
-https://github.com/PaddlePaddle/book/blob/develop/serve/README.md
+https://github.com/PaddlePaddle/book/tree/develop/serve

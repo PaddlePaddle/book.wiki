@@ -12,15 +12,12 @@ docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest 
 nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest-gpu /bin/bash
 ```
 
-2. After step 1, you are expected to see 
-![image](https://user-images.githubusercontent.com/3048612/30405546-52e953b6-98a1-11e7-9f4e-f0d95ed9172b.png)
-
-3. Navigate to the book chapter directory, such as `02.recognize_digits`
+2. Navigate to the book chapter directory, such as `02.recognize_digits`
 ```shell
 cd /book/02.recognize_digits/
 ```
 
-4. Run training process.
+3. Run training process.
 ```shell
 python train.py
 ```

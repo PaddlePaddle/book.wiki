@@ -25,4 +25,8 @@ This makes sure that your private key file isn't publicly viewable.
 ## Pretrained-Models
 
 ## End-to-End Mnist Demo
-The code and the documentation for this portion lives on https://github.com/PaddlePaddle/book/tree/develop/serve
+The code and the documentation for this portion lives on https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md
+
+## PaddlePaddle Inference Server Example
+
+https://github.com/PaddlePaddle/book/blob/develop/serve/README.md

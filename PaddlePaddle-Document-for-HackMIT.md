@@ -2,6 +2,9 @@
 
 ## How to Use Docker
 [TLDR for new docker user](https://github.com/PaddlePaddle/Paddle/wiki/TLDR-for-new-docker-user)
+#### 
+After run into one docker container. You will see 
+
 
 ## How to use GPU resource on AWS
 

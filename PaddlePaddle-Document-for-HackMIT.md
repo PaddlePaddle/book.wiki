@@ -5,17 +5,19 @@
 
 ## How to use GPU resource on AWS
 
-For general instructions using connecting EC2 instance, Please refer to http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html for more details.
+For general instructions on using connecting EC2 instance, please refer to AWS's [detailed guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html).
 
-1. In a command-line shell, change directories to the location of the private key file (hackmit-paddlepaddle-1.pem) provided.
+1. In a command-line shell, change directories to the location of the private key file `hackmit-paddlepaddle-1.pem` provided.
 
-2. Use the chmod command to make sure that your private key file isn't publicly viewable. For example, if the name of your private key file hackmit-paddlepaddle-1.pem, use the following command:
+2. Run `chmod 400 hackmit-paddlepaddle-1.pem`, or other filenames using `chmod 400 $filename`.
 
-    chmod 400 hackmit-paddlepaddle-1.pem
+This is to make sure that your private key file isn't publicly viewable.
+
+  
 
 3. Use the ssh command to connect to the instance with the ip address provided. For example, if the ip address is 10.254.142.33,
 
-    ssh -i hackmit-paddlepaddle-1.pem ubuntu@10.254.142.33
+    `ssh -i hackmit-paddlepaddle-1.pem ubuntu@10.254.142.33`
 
 
 ## Pretrained-Models

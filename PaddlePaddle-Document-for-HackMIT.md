@@ -7,9 +7,9 @@
 1. pull and run the docker image
 ```shell
 # for CPU-only
-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest /bin/bash
+docker run -it -v $HOME/.cache:/root/.cache --rm paddlepaddle/book:latest /bin/bash
 # for GPU support
-nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest-gpu /bin/bash
+nvidia-docker run -it -v $HOME/.cache:/root/.cache --rm paddlepaddle/book:latest-gpu /bin/bash
 ```
 
 2. Navigate to the book chapter directory, such as `02.recognize_digits`

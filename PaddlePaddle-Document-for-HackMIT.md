@@ -3,7 +3,7 @@
 ## How to Use Docker
 [TLDR for new docker user](https://github.com/PaddlePaddle/Paddle/wiki/TLDR-for-new-docker-user)
 
-## how to train model with Paddle Book Docker Image
+## How to Train Model With Paddle Book Docker Image
 1. pull and run the docker image
 ```shell
 # for CPU-only

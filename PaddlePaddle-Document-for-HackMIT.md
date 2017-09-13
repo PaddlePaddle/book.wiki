@@ -34,8 +34,8 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
 2. Change the permissions of the .pem file so only the root user can read it:
  `chmod 400 hackmit-paddlepaddle-1.pem`
 
-  or other filenames using
-  `chmod 400 $filename`. 
+    or other filenames using
+    `chmod 400 $filename`. 
   
 
 3. Use the ssh command to connect to the instance with the ip address provided. For example, if the ip address is `10.254.142.33`,

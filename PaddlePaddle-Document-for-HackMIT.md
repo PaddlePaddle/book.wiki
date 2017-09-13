@@ -4,14 +4,23 @@
 [TLDR for new docker user](https://github.com/PaddlePaddle/Paddle/wiki/TLDR-for-new-docker-user)
 
 ## how to train model with Paddle Book Docker Image
+1. pull and run the docker image
+```shell
+# for CPU
+docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest /bin/bash
+# for GPU
+nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest-gpu /bin/bash
+```
 
-1. After run into one docker container. You will see 
+2. After run into one docker container. You will see 
 ![image](https://user-images.githubusercontent.com/3048612/30405546-52e953b6-98a1-11e7-9f4e-f0d95ed9172b.png)
-2. go to the model dir, such as 02.recognize_digits
+
+3. go to the model dir, such as 02.recognize_digits
 ```shell
 cd /book/02.recognize_digits/
 ```
-3. Run training process.
+
+4. Run training process.
 ```shell
 python train.py
 ```

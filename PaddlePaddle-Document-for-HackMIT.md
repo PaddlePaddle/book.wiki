@@ -22,6 +22,7 @@ or other filenames using
 
 
 ## Pretrained-Models
+https://github.com/PaddlePaddle/book/wiki/PaddlePaddle-Book-pretrained-model
 
 ## End-to-End Mnist Demo
 The code and the documentation for this portion lives on https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md

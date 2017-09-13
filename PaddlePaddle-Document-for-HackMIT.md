@@ -7,7 +7,7 @@
 
 For general instructions on using connecting EC2 instance, please refer to AWS's [detailed guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html).
 
-1. In a command-line shell, change directories to the location of the private key file `hackmit-paddlepaddle-1.pem` provided.
+1. In a command-line shell, navigate to the directory of the private key file `hackmit-paddlepaddle-1.pem` provided.
 
 2. Run 
 `chmod 400 hackmit-paddlepaddle-1.pem`

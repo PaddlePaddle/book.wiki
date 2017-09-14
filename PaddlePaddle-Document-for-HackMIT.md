@@ -1,7 +1,7 @@
 ## PaddlePaddle Introduction
 
 ## How to Use Docker
-[TLDR for new docker user](https://github.com/PaddlePaddle/Paddle/wiki/TLDR-for-new-docker-user)
+[Docker for beginners](https://github.com/PaddlePaddle/Paddle/wiki/docker-for-beginners)
 
 ## How to Train Model With Paddle Book Docker Image
 1. pull and run the docker image

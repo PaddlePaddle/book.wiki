@@ -8,8 +8,13 @@ model for [word2vec](http://book.paddlepaddle.org/)
 
 ## Image Classification
 model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
-- [topology]
-- [parameter]
+- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/inference_topology.pkl)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/params.tar)
+
+## Understand Sentiment
+model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/develop/06.understand_sentiment)
+- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/inference_topology.pkl)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/params.tar)
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

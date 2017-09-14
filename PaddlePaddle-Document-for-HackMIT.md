@@ -62,3 +62,6 @@ The code and the documentation for this portion lives [here](https://github.com/
 ## PaddlePaddle Inference Server Example
 
 https://github.com/PaddlePaddle/book/tree/develop/serve
+
+## Usage of Python API
+* Data Type http://doc.paddlepaddle.org/doc/api/v2/data.html 

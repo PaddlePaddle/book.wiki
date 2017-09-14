@@ -13,9 +13,13 @@ model for [machine translation](https://github.com/PaddlePaddle/book/tree/develo
 
 ## Recognize Digits
 
+Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits)
+- [Topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
+- [Parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
+
 ### Integrate With The Inference Server
 
-1. Download the topology and parameter files from links above to the current directory.
+1. Download the topology and parameter files from the links above, and copy them to the current directory.
 1. Run the following command
     ```bash
     docker run --name paddle_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve

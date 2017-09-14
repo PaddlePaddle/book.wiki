@@ -1,5 +1,13 @@
 ## PaddlePaddle Introduction
 
+PaddlePaddle is the deep learning system originally developed in Baidu, the primary search engine in China.  It is widely used Baidu, in the search engine, the advertising system, autonomous driving, speech-based AI systems, etc.
+
+In September 2016, Baidu open-sourced PaddlePaddle. It is one of the most actively developed open source deep learning systems, according to https://twitter.com/fchollet/status/798566108810752001.
+
+Before open source, the primary way to use PaddlePaddle is to run the binary with a model configuration file in Python.  Since February 2017, PaddlePaddle provides a Python API https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/api.md and many existing applications are ported to use this API: http://book.paddlepaddle.org.
+
+At the same time, the team is doing a thorough rewrite of the C++ core -- to represent deep learning computation by a conceptual model *nested blocks*. [TODO(wangkuiyi): link to design doc]  Also the team is integrating PaddlePaddle and Kubernetes to make it support very large scale [distributed training](https://github.com/PaddlePaddle/Paddle/tree/develop/doc/design/cluster_train).
+
 ## How to Use Docker
 [Docker for beginners](https://github.com/PaddlePaddle/Paddle/wiki/docker-for-beginners)
 

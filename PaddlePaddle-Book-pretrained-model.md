@@ -1,4 +1,4 @@
-## how to use model
+## How to use model
 for how to use model for inference, please refer [here](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md)
 
 ## word2vec

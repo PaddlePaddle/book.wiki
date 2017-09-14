@@ -6,6 +6,11 @@ model for [word2vec](http://book.paddlepaddle.org/)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/word2vector/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/word2vector/param.tar)
 
+## Image Classification
+model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
+- [topology]
+- [parameter]
+
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
 - [topology]

@@ -20,7 +20,7 @@ Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/0
 ### Integrate With The Inference Server
 
 1. Download the topology and parameter files from the links above, and copy them to the current directory.
-1. Run the following command
+1. Run the following command to start the server (you can stop the server by command `docker rm -f paddle_serve`)
     ```bash
     docker run --name paddle_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
     ```

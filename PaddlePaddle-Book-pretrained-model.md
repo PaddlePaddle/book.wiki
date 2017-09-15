@@ -66,7 +66,7 @@ Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/0
 
 ![alt](https://github.com/reyoung/MITHackthonDetectionDemo/raw/master/result.jpg)
 
-If you are hurry, checkout the [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
+If you hurry, check out the [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
 
 Here are the model files for `Object Detection`.
 

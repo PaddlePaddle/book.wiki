@@ -66,6 +66,8 @@ Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/0
 
 ![alt](https://github.com/reyoung/MITHackthonDetectionDemo/raw/master/result.jpg)
 
+If you are hurry, go checkout the [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
+
 Here are the model files for `Object Detection`.
 
 * [param.tar](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar)

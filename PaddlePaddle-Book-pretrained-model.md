@@ -53,37 +53,37 @@ The first number is the possibility of this sentence sentiment is positive, and 
     ```bash
     docker run --name 06_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
     ```
-The `06_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
+    The `06_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
 
 3. Test the server is up and running
-```bash
-docker logs 06_serve
-```
-If you see the message like this without any error logs:
-```
-I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=False
-```
-the service is running well.
+    ```bash
+    docker logs 06_serve
+    ```
+    If you see the message like this without any error logs:
+    ```
+    I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=False
+    ```
+    the service is running well.
 
 4. Use the server
-You need to convert words to their indexes by yourself. Then you can send them to the server:
-```bash
-curl -v -H "Content-Type: application/json" -X POST -d '{"word":[8,37,7]}' http://localhost:8000/
-```
-The `8,37,7` are indexes of `i like it`. And then you will get the response:
-```
-{
-  "code": 0,
-  "data": [
-    [
-      0.9999890327453613,
-      1.0963042768707965e-05
-    ]
-  ],
-  "message": "success"
-}
-```
-You can find the inference result from field `data`.
+    You need to convert words to their indexes by yourself. Then you can send them to the server:
+    ```bash
+    curl -v -H "Content-Type: application/json" -X POST -d '{"word":[8,37,7]}' http://localhost:8000/
+    ```
+    The `8,37,7` are indexes of `i like it`. And then you will get the response:
+    ```
+    {
+        "code": 0,
+        "data": [
+        [
+          0.9999890327453613,
+          1.0963042768707965e-05
+        ]
+      ],
+      "message": "success"
+    }
+    ```
+    You can find the inference result from field `data`.
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

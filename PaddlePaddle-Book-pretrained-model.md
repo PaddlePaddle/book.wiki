@@ -13,11 +13,15 @@ model for [image classification](https://github.com/PaddlePaddle/book/tree/devel
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/param.tar)
 
 ## Sentiment Classification
+### Introduction
 model for [sentiment classification](https://github.com/PaddlePaddle/book/tree/develop/06.understand_sentiment)
+
+### Download
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/param.tar)
 - [word dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/word_dict.tar)
 
+### Usage
 This is a CNN classification model, trained by the [IMDB dataset](http://ai.stanford.edu/~amaas/data/sentiment/).
 
 To do inference, this model takes a sequence of word indexes as input and then outputs possibilities of the sentiment being positive or negative.

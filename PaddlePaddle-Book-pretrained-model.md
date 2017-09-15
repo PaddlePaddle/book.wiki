@@ -16,6 +16,7 @@ model for [image classification](https://github.com/PaddlePaddle/book/tree/devel
 
 ### Usage
 This is a VGG image classification model trained by [cifar10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html). The cifar10 dataset includes ten classes of objects:
+
 | Class | Label |
 | ------| ------ |
 | airplane | 0 |

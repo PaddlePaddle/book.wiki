@@ -2,9 +2,10 @@
 for how to use model for inference, please refer [here](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md)
 
 ## word2vec
-model for [word2vec](http://book.paddlepaddle.org/)
-- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/word2vector/inference_topology.pkl)
-- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/word2vector/param.tar)
+model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)
+- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/param.tar)
+- [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
 
 ## Image Classification
 model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)

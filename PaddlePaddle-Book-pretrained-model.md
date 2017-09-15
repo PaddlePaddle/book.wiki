@@ -31,6 +31,124 @@ Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/0
 - [Topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
 - [Parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
 
+## Object Detection
+
+Here are the model files for `Object Detection`.
+
+* [param.tar](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar)
+* [inference_topology.pkl](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl)
+
+That model is trained by `PASCAL VOC` dataset([1](http://host.robots.ox.ac.uk/pascal/VOC/voc2007/index.html), [2](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/index.html)).
+
+The mean pixels of RGB channels are `[104, 117, 124]`. The input image should be resized or cropped as `300 x 300` pixels. 
+
+The labels of detection are:
+
+```text
+background
+aeroplane
+bicycle
+bird
+boat
+bottle
+bus
+car
+cat
+chair
+cow
+diningtable
+dog
+horse
+motorbike
+person
+pottedplant
+sheep
+sofa
+train
+tvmonitor
+```
+
+To start a inference server, the `nvidia-docker` must be used. The commands are
+
+```bash
+#!/bin/bash
+wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar
+wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl
+nvidia-docker run --name detection_serv -d -v $PWD:/data -p 9000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+```
+
+It will start a restful HTTP service on `0.0.0.0:9000`. The api uri is `/`. 
+
+The request is a json object, which looks like
+
+```json
+{
+  "image": [ -104, 108, 112, ...]
+}
+```
+
+The `image` field is a `300 x 300` images which is flatten in one dimemsion array. The pixels of each channel is minused by mean values, i.e., `[104, 117, 124]`.
+
+The sample program are 
+
+```python
+import numpy as np
+import requests
+from PIL import Image
+import json
+
+# Change to your backend URL
+BACKEND_URL = "http://127.0.0.1:9000"
+
+img = Image.open("test.jpg")
+# Resize or crop to 300 x 300
+img = img.crop((0, 0, 300, 300))
+mean = np.array([104, 117, 124], dtype='float32')[:, np.newaxis, np.newaxis]
+
+# The image shape should be [channel, height, width], i.e., [3, 300, 300]
+img = np.swapaxes(img, 1, 2)
+img = np.swapaxes(img, 1, 0)
+
+img = (np.array(img) - mean).flatten()
+req = {"image": img.tolist()}
+
+
+req = requests.request("POST", url=BACKEND_URL, json=req)
+print json.dumps(req.json())
+```
+
+The response json should be like this
+
+```json
+{
+    "message": "success",
+    "code": 0,
+    "data": [
+        [
+            0,
+            3,
+            0.013827803544700146,
+            0.914117693901062,
+            0.6044294238090515,
+            1,
+            0.7246007323265076
+        ],
+        [ ... ],
+        ...
+    ]
+}
+```
+
+The response contains `message` and `code` for status. The `data` is a array of `7 dimension array`. Each 7 dimension array should be
+
+```text
+0 -- instance num, always be zero
+3 -- detection label. 3 means the `3 + 1` of the labels, i.e., bird
+0.0138 -- confidence score. Higher is better.
+
+```
+
+
 ### Integrate With The Inference Server
 
 1. Download the topology and parameter files from the links above, and copy them to the current directory.

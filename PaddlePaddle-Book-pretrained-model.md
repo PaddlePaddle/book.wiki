@@ -19,7 +19,28 @@ model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/devel
 - [word dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/word_dict.tar)
 
 This is a CNN classification model, trained by the [IMDB dataset](http://ai.stanford.edu/~amaas/data/sentiment/).
-To do inference, this model takes a sequence of word index as input and outputs the possibilities of the sentiment being positive or negative.
+
+To do inference, this model takes a sequence of word indexes as input and then outputs possibilities of the sentiment being positive or negative.
+
+For example, we have a sentence:
+```
+I like it.
+```
+There are three words in this sentence. By looking up the word dictionary provided above, we get their word index respectively: 8, 37, 7.
+
+```
+i --> 8
+like --> 37
+it --> 7
+```
+Then we put the sequence `[8, 37, 7]` into the model, and the model will response:
+
+```
+0.9999890327453613,
+1.0963042768707965e-05
+```
+
+The first number is the possibility of this sentence is positive, and the second one is the possibility of negative. Obviously, this sentence shows positive sentiment.
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

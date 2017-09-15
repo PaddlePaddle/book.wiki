@@ -39,7 +39,7 @@ During training, the training process will save parameter to disk file like `par
 
 For general instructions on using connecting EC2 instance, please refer to AWS's [detailed guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html).
 
-1. On your *local* machine, open up the Terminal application, or other command-line shell applications, navigate to the directory of the private key file `hackmit-paddlepaddle-1.pem` provided (please contact me for your copy).
+1. On your *local* machine, open up the Terminal application, or other command-line shell applications, navigate to the directory of the private key file `hackmit-paddlepaddle-1.pem` provided (please contact [hackmit-baidu.slack.com](hackmit-baidu.slack.com) for your copy).
 
 2. Change the permissions of the .pem file so only the root user can read it:
  `chmod 400 hackmit-paddlepaddle-1.pem`

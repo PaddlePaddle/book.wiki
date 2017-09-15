@@ -47,7 +47,64 @@ Then we put the sequence `[8, 37, 7]` into the model, and the model will respons
 The first number is the possibility of this sentence sentiment is positive, and the second one is the possibility of being negative. Obviously, this sentence shows positive sentiment.
 
 ### Integrate With The Inference Server
-// TODO
+1. Download the topology and parameter files through the links above, and copy them to the current directory.
+
+2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)
+    ```bash
+    docker run --name 06_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
+    ```
+The `06_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
+
+3. Test the server is up and running
+```bash
+docker logs 06_serve
+```
+If you see the message like this without any error logs:
+```
+I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=False
+```
+the service is running well.
+
+4. Use the server
+You need to convert words to their indexes by yourself. Then you can send them to the server:
+```bash
+curl -v -H "Content-Type: application/json" -X POST -d '{"word":[8,37,7]}' http://localhost:8000/
+```
+The `8,37,7` are indexes of `i like it`. And then you will get the response:
+```
+*   Trying 127.0.0.1...
+* Connected to localhost (127.0.0.1) port 8000 (#0)
+> POST / HTTP/1.1
+> Host: localhost:8018
+> User-Agent: curl/7.47.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 17
+>
+* upload completely sent off: 17 out of 17 bytes
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Content-Type: application/json
+< Access-Control-Allow-Origin: *
+< Content-Length: 127
+< Server: Werkzeug/0.12.2 Python/2.7.12
+< Date: Fri, 15 Sep 2017 19:59:53 GMT
+<
+{
+  "code": 0,
+  "data": [
+    [
+      0.9999890327453613,
+      1.0963042768707965e-05
+    ]
+  ],
+  "message": "success"
+}
+
+You can find the inference result from field `data`.
+
+* Closing connection 0
+``
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

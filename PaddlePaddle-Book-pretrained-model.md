@@ -100,11 +100,9 @@ The `8,37,7` are indexes of `i like it`. And then you will get the response:
   ],
   "message": "success"
 }
-
-You can find the inference result from field `data`.
-
 * Closing connection 0
-``
+```
+You can find the inference result from field `data`.
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

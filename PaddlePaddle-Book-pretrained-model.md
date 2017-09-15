@@ -164,10 +164,60 @@ model for [machine translation](https://github.com/PaddlePaddle/book/tree/develo
 - [target dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/trg_dict.txt)
 
 ## Recognize Digits
+if you are in a hurry, you can check out the demo code in [RecognizeDigits](https://github.com/dzhwinter/MITHackthonRecognizeDigitsDemo)
 
-Model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits)
+Our pretrained model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits)
 - [Topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
 - [Parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
+The model is trained by [mnist](http://yann.lecun.com/exdb/mnist/) dataset. 
+
+- Input
+Input image is handwritten digits gray image, its size should be resized or cropped as 28x28 pixels.
+
+- Output
+The inference service will tell the number in the image.
+
+- Inference Service Setup
+You can use docker command to set up a fresh inference service for yourself through
+```shell
+wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/param.tar
+wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/inference_topology.pkl
+nvidia-docker run --name recog_digits_serv -d -v $PWD:/data -p 8100:80 -e WITH_GPU=1 paddlepaddle/book:serve
+```
+It will download the model necessary files, namely, inference topology and parameters. Then start a docker daemon for inference service. The service API is "http://localhost:8100".
+If you want to test if service is started success through [curl](https://github.com/curl/curl), you can paste this command into terminal
+```shell
+curl -v -H "Content-Type: application/json" -X POST -d '{"img":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]} http://localhost:8100/'
+```
+Then you will get response of 
+```
+{
+"code": 0,
+"data": [
+[
+0.03862910717725754,
+0.5247572064399719,
+0.04542972892522812,
+0.02226484753191471,
+0.09190762042999268,
+0.01627335511147976,
+0.04605291783809662,
+0.13657279312610626,
+0.04367228224873543,
+0.03444007411599159
+]
+
+],
+"message": "success"
+
+}
+```
+If you want to build a real application server. The request format is
+``` shell
+{
+"img": image_flatten_to_list
+}
+```
 
 ## Object Detection
 

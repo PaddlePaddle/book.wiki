@@ -22,6 +22,8 @@ model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/devel
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/param.tar)
+- [source dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/src_dict.txt)
+- [target dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/trg_dict.txt)
 
 ## Recognize Digits
 

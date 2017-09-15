@@ -8,9 +8,26 @@ model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2v
 - [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
 
 ## Image Classification
+### Introduction
 model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
+### Download
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/param.tar)
+
+### Usage
+This is a VGG image classification model trained by [cifar10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html). The cifar10 dataset includes ten classes of objects:
+| Class | Label |
+| ------| ------ |
+| airplane | 0 |
+| automobile | 1 |
+| bird | 2 |
+| cat | 3 |
+| deer | 4 |
+| dog | 5 |
+| frog | 6 |
+| horse | 7 |
+| ship | 8 |
+| truck | 9 |
 
 ## Sentiment Classification
 ### Introduction

@@ -20,7 +20,7 @@ model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/devel
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/inference_topology.pkl)
-- [parameter](http://paddlepaddle.bj.bcebos.com/demo/wmt_14/wmt14_model.tar.gz)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/param.tar)
 
 ## Recognize Digits
 

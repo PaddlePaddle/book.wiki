@@ -9,6 +9,7 @@ model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2v
 
 ## Image Classification
 ### Introduction
+**running this model requires GPU support**
 model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
 ### Download
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/inference_topology.pkl)
@@ -37,7 +38,7 @@ The model's response the possibilities of the image belonging to each class.
 ### Integrate With The Inference Server
 1. Download the topology and parameter files through the links above, and copy them to the current directory.
 
-2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)(**GPU support is required to running this model**)
+2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)
     ```bash
     nvidia-docker run --name 03_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
     ```

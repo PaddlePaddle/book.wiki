@@ -10,6 +10,7 @@ model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2v
 ## Image Classification
 ### Introduction
 **running this model requires GPU support**
+
 model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
 ### Download
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/inference_topology.pkl)

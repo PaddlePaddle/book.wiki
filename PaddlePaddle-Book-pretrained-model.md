@@ -72,24 +72,6 @@ curl -v -H "Content-Type: application/json" -X POST -d '{"word":[8,37,7]}' http:
 ```
 The `8,37,7` are indexes of `i like it`. And then you will get the response:
 ```
-*   Trying 127.0.0.1...
-* Connected to localhost (127.0.0.1) port 8000 (#0)
-> POST / HTTP/1.1
-> Host: localhost:8018
-> User-Agent: curl/7.47.0
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 17
->
-* upload completely sent off: 17 out of 17 bytes
-* HTTP 1.0, assume close after body
-< HTTP/1.0 200 OK
-< Content-Type: application/json
-< Access-Control-Allow-Origin: *
-< Content-Length: 127
-< Server: Werkzeug/0.12.2 Python/2.7.12
-< Date: Fri, 15 Sep 2017 19:59:53 GMT
-<
 {
   "code": 0,
   "data": [
@@ -100,7 +82,6 @@ The `8,37,7` are indexes of `i like it`. And then you will get the response:
   ],
   "message": "success"
 }
-* Closing connection 0
 ```
 You can find the inference result from field `data`.
 

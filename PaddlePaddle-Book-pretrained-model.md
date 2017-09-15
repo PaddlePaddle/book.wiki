@@ -46,6 +46,9 @@ Then we put the sequence `[8, 37, 7]` into the model, and the model will respons
 
 The first number is the possibility of this sentence sentiment is positive, and the second one is the possibility of being negative. Obviously, this sentence shows positive sentiment.
 
+### Integrate With The Inference Server
+// TODO
+
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/inference_topology.pkl)

@@ -18,6 +18,9 @@ model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/devel
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/param.tar)
 - [word dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/word_dict.tar)
 
+This is a CNN classification model, trained by the [IMDB dataset](http://ai.stanford.edu/~amaas/data/sentiment/).
+To do inference, this model takes a sequence of word index as input and outputs the possibilities of the sentiment being positive or negtive.
+
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/inference_topology.pkl)

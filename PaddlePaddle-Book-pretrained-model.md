@@ -30,7 +30,7 @@ This is a VGG image classification model trained by [cifar10 dataset](https://ww
 | ship | 8 |
 | truck | 9 |
 
-This model takes an array with 3072 elements as input. So we shall flatten the image first before it is sent to the model. The first 1024(32*32) entries contain the red channel values, the next 1024 the green, and the final 1024 the blue. The image is stored in row-major order, so that the first 32 entries of the array are the red channel values of the first row of the image.
+This model takes an array with 3072 elements as input. So we shall flatten the image before it is sent to the model. The first 1024(32*32) entries contain the red channel values, the next 1024 the green, and the final 1024 the blue. The image is stored in row-major order, so that the first 32 entries of the array are the red channel values of the first row of the image.
 
 The model's response is the possibility of the image belongs to each class.
 

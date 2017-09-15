@@ -30,9 +30,56 @@ This is a VGG image classification model trained by [cifar10 dataset](https://ww
 | ship | 8 |
 | truck | 9 |
 
-This model takes an array with 3072 elements as input. So we shall flatten the image before it is sent to the model. The first 1024(32*32) entries contain the red channel values, the next 1024 the green, and the final 1024 the blue. The image is stored in row-major order, so that the first 32 entries of the array are the red channel values of the first row of the image.
+This model takes an array with 3072 elements as input. So we shall flatten the image before it is sent to the model. The first 1024(32*32) entries contain the red channel values, the next 1024 the green, and the final 1024 the blue. The image is stored in row-major order, so that the first 32 entries of the array are the red channel values of the first row of the image. **All values need to be normalized into the interval of [0, 1], that is to say, divide the original pixel values with 255** 
 
-The model's response is the possibility of the image belongs to each class.
+The model's response the possibilities of the image belonging to each class.
+
+### Integrate With The Inference Server
+1. Download the topology and parameter files through the links above, and copy them to the current directory.
+
+2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)(**GPU support is required to running this model**)
+    ```bash
+    nvidia-docker run --name 03_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+    ```
+    The `03_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
+
+3. Test the server is up and running
+    ```bash
+    docker logs 03_serve
+    ```
+    If you see the message like this without any error logs:
+    ```
+    I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=True
+    ```
+    the service is running well.
+
+4. Use the server
+    You need to flatten the image by yourself. Then send them to the server:
+    ```bash
+    curl -v -H "Content-Type: application/json" -X POST -d '{"image":[0.1,/*...your image data...*/,0.23]}' http://localhost:8000/
+    ```
+    The `[0.1,/*...your image data...*/,0.23]` is the flattened image, which shall contain 3072 elemnts. And then you will get the response:
+    ```
+    {
+      "code": 0,
+      "data": [
+        [
+          4.751561937155202e-05,
+          3.0828364288026933e-06,
+          1.4101417946221773e-05,
+          0.9994580149650574,
+          0.0001739991275826469,
+          0.00024292869784403592,
+          3.745338835869916e-05,
+          1.409481956216041e-05,
+          2.895288162108045e-06,
+          5.973368843115168e-06
+        ]
+      ],
+      "message": "success"
+    }
+    ```
+    You can find out that the infernce result is 'car' (label 3).
 
 ## Sentiment Classification
 ### Introduction

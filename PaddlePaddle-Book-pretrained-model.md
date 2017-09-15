@@ -288,10 +288,10 @@ The response contains `message` and `code` for status. The `data` is a array of 
 0 -- instance num, always be zero
 3 -- detection label. 3 means the `3+1` of the labels, i.e., bird
 0.0138 -- confidence score. Higher is better.
-0.914 -- x (image height) min position. i.e. 300 * 0.914 pixel
-0.604 -- y (image width) mix position. i.e. 300 * 0.614 pixel
-1 -- x (image height) max position. i.e. 300 * 1 pixel
-0.724 -- y (image width) max position. i.e. 300 * 0.724 pixel
+0.914 -- x (image width) min position. i.e. 300 * 0.914 pixel
+0.604 -- y (image height) mix position. i.e. 300 * 0.614 pixel
+1 -- x (image width) max position. i.e. 300 * 1 pixel
+0.724 -- y (image height) max position. i.e. 300 * 0.724 pixel
 ```
 
 You can find the sample [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).

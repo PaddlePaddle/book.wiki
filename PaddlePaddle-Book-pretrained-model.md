@@ -186,12 +186,7 @@ The response contains `message` and `code` for status. The `data` is a array of 
 0.724 -- y (image width) max position. i.e. 300 * 0.724 pixel
 ```
 
-You can find the sample [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo). The result could be
-
-![alt](https://github.com/reyoung/MITHackthonDetectionDemo/raw/master/result.jpg)
-
-
-
+You can find the sample [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
 
 ### Integrate With The Inference Server
 

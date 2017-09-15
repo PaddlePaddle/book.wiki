@@ -14,7 +14,7 @@ model for [image classification](https://github.com/PaddlePaddle/book/tree/devel
 ## Understand Sentiment
 model for [understand sentiment](https://github.com/PaddlePaddle/book/tree/develop/06.understand_sentiment)
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/inference_topology.pkl)
-- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/params.tar)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/param.tar)
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

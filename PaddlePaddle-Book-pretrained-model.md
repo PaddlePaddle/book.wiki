@@ -40,7 +40,7 @@ Then we put the sequence `[8, 37, 7]` into the model, and the model will respons
 1.0963042768707965e-05
 ```
 
-The first number is the possibility of this sentence sentiment is positive, and the second one is the possibility of negative. Obviously, this sentence shows positive sentiment.
+The first number is the possibility of this sentence sentiment is positive, and the second one is the possibility of being negative. Obviously, this sentence shows positive sentiment.
 
 ## Machine Translation
 model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)

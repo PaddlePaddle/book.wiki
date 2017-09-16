@@ -64,7 +64,7 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
 
 
 ## Pretrained-Models
-https://github.com/PaddlePaddle/book/wiki/PaddlePaddle-Book-pretrained-model
+https://github.com/PaddlePaddle/book/wiki/Using-Pre-trained-Models
 
 ## End-to-End MNIST Demo
 The code and the documentation for this portion lives [here](https://github.com/PaddlePaddle/book/tree/develop/mnist-client).

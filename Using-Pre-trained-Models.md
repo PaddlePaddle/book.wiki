@@ -214,26 +214,26 @@ To use the model directly, one can deploy a Docker-based server locally, that's 
 
 1. Download the file listed above; you can use `wget <url>` to get them local.
 2. Run the following command to start a server
+
 ```
 docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
 ```
+
 that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.
 
 3. This Machine Translation model can translate a sentence in French to English one, so
 
    1.  Get a French sentence, transform it into a list of word indices according to the source dictionary.
-   1.     For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
-   1.     Send request to server, let's take a Python code snippet for example
+   1.  For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
+   1.  Send request to server, let's take a Python code snippet for example
 
 ```python
 import requests
 r = requests.post("http://127.0.0.1:8000/",
                                json={'source_language_word': [12, 169, 22, 631 ]})
-
 response = eval(r.text)
 beam_result = response['data']
 ```
-    
    1. Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
 
 

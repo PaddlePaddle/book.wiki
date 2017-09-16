@@ -230,11 +230,12 @@ To use the model directly, one can deploy a Docker-based server locally, that's 
 docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
 ```
 that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.
+
 3. This Machine Translation model can translate a sentence in French to English one, so
 
-    3.1 Get a French sentence, transform it into a list of word indices according to the source dictionary.
-    3.2 For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
-    3.3 Send request to server, let's take a Python code snippet for example
+   1.  Get a French sentence, transform it into a list of word indices according to the source dictionary.
+   1.     For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
+   1.     Send request to server, let's take a Python code snippet for example
 
 ```python
 import requests
@@ -245,7 +246,7 @@ response = eval(r.text)
 beam_result = response['data']
 ```
     
-3.4 Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
+   1. Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
 
 
 ## Recognize Digits

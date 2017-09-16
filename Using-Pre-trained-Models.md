@@ -4,6 +4,14 @@ This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/R
 
 For all these pre-trained models, please go on reading.  We hope they could help you create innovative applications.
 
+- [1. word2vec](#1-word2vec)
+- [2. Image Classification](#2-image-classification)
+- [3. Sentiment Classification](#3-sentiment-classification)
+- [4. Machine Translation](#4-machine-translation)
+- [5. Recognize Digits](#5-recognize-digits)
+- [6. Object Detection](#6-object-detection)
+
+
 ## 1. word2vec
 
 The PaddlePaddle program that trains the model is from [Chapter 4](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec) of the [PaddlePaddle book](github.com/paddlepaddle/book).

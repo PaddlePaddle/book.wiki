@@ -86,7 +86,7 @@ The model's response the possibilities of the image belonging to each class.
 
 2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)
     ```bash
-    nvidia-docker run --name 03_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+    nvidia-docker run --name 03_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve-gpu
     ```
     The `03_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
 
@@ -269,7 +269,7 @@ You can use docker command to set up a fresh inference service for yourself thro
 ```shell
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/param.tar
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/inference_topology.pkl
-nvidia-docker run --name recog_digits_serv -d -v $PWD:/data -p 8100:80 -e WITH_GPU=1 paddlepaddle/book:serve
+nvidia-docker run --name recog_digits_serv -d -v $PWD:/data -p 8100:80 -e WITH_GPU=1 paddlepaddle/book:serve-gpu
 ```
 It will download the model necessary files, namely, inference topology and parameters. Then start a docker daemon for inference service. The service API is "http://localhost:8100".
 If you want to test if service is started success through [curl](https://github.com/curl/curl), you can paste this command into terminal
@@ -354,7 +354,7 @@ To start a inference server, the `nvidia-docker` must be used. The commands are
 #!/bin/bash
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl
-nvidia-docker run --name detection_serv -d -v $PWD:/data -p 9000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+nvidia-docker run --name detection_serv -d -v $PWD:/data -p 9000:80 -e WITH_GPU=1 paddlepaddle/book:serve-gpu
 ```
 
 It will start a restful HTTP service on `0.0.0.0:9000`. The api uri is `/`. 

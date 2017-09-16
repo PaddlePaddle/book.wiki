@@ -243,7 +243,8 @@ r = requests.post("http://127.0.0.1:8000/",
 response = eval(r.text)
 beam_result = response['data']
 ```
-    3.4 Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
+    
+3.4 Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
 
 
 ## Recognize Digits

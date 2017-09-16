@@ -2,11 +2,11 @@
 
 This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md) is a step-by-step guide on how to create an online handwriting recognition application using a pre-trained MNIST model.
 
-We provide more models that you can use to create innovative application.  Here they are
+For all these pre-trained models, please go on reading.  We hope they could help you create innovative applications.
 
 ## 1. word2vec
 
-The PaddlePaddle program that trains the model is from [Chapter 4](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec) of the PaddlePaddle book.
+The PaddlePaddle program that trains the model is from [Chapter 4](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec) of the [PaddlePaddle book](github.com/paddlepaddle/book).
 
 For a pre-trained model, please download the following files:
 
@@ -17,7 +17,7 @@ For a pre-trained model, please download the following files:
 
 We use the Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset).  There are 2073 words in the dictionary.
 
-The learned model, or the embedding table, which was extracted from parameters, represents each of the 2073 words by a vector of 32 float values.
+The learned embedding table is part of the parameters, represents each of the 2073 words by a vector of 32 float values.
 
 Given the learned embedding table, we can compute cosine similarity of two words:
 
@@ -37,32 +37,30 @@ def load_dict_and_embedding():
 
 # load word dict and embedding table
 word_dict, embedding_table = load_dict_and_embedding()
- 
+
 print(spatial.distance.cosine(embedding_table[word_dict['car']], embedding_table[word_dict['world']]))
 print(spatial.distance.cosine(embedding_table[word_dict['say']], embedding_table[word_dict['talking']]))
 ```
 
+It would print
 ```text
-# car vs world
 0.0698071067872
-# say vs talking
 0.583393289346
 ```
 
-We see that "car" and "world" are less correlated, but "say" and "talk" are highly correlated.
+The first number shows that "car" and "world" are less correlated, and the second one shows that "say" and "talk" are highly correlated.
 
 
-## Image Classification
-### Introduction
-**running this model requires GPU support**
+## 2. Image Classification
 
-model for [image classification](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification)
-### Download
+The PaddlePaddle program that trains the model is from [Chapter 3](https://github.com/PaddlePaddle/book/tree/develop/03.image_classification) of the [PaddlePaddle book](github.com/paddlepaddle/book).  Please be aware that this program requires CUDA GPU.
+
+For a pre-trained model, please download the following files:
+
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/03.image_classification/param.tar)
 
-### Usage
-This is a VGG image classification model trained by [cifar10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html). The cifar10 dataset includes ten classes of 32*32 color images which contain different objects:
+The training data is the [cifar10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html), which includes 10 classes of 32*32 color images:
 
 | Class | Label |
 | :------:| :------:|
@@ -77,37 +75,47 @@ This is a VGG image classification model trained by [cifar10 dataset](https://ww
 | ship | 8 |
 | truck | 9 |
 
-This model takes an array with 3072 elements as input. So we shall flatten the image before it is sent to the model. The first 1024(32*32) entries contain the red channel values, the next 1024 the green, and the final 1024 the blue. The image is stored in row-major order, so that the first 32 entries of the array are the red channel values of the first row of the image. **All values need to be normalized into the interval of [0, 1], that is to say, divide the original pixel values with 255.** 
+This model takes a 32x32x3-dimensional vector as the input, which should be a flatten an image --  the first 1024 (32*32) values in this vector should be the red channel, followed by the green and the blue channel.  Within each channel, values are in row-major, so the first 32 values in each channel are from the first row.  We need to normalize values into the range [0.0, 1.0].
 
-The model's response the possibilities of the image belonging to each class.
+The model's output is a 10-vector of class possibilities.
 
-### Integrate With The Inference Server
-1. Download the topology and parameter files through the links above, and copy them to the current directory.
+We can run a PaddlePaddle server in a Docker container to serve the model.
 
-2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)
+1. Download the topology and parameter files to the current directory.
+
+2. Run the server container
     ```bash
-    nvidia-docker run --name 03_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+    nvidia-docker run --name=my_svr -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
     ```
-    The `03_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
 
-3. Test the server is up and running
+3. Check that the server is up and running
     ```bash
-    docker logs 03_serve
+    docker logs my_svr
     ```
-    If you see the message like this without any error logs:
+    should print something like
     ```
     I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=True
     ```
-    the service is running well.
 
-4. Use the server
-    You need to flatten the image by yourself. Then send them to the server:
-    ```bash
-    curl -v -H "Content-Type: application/json" -X POST -d '{"image":[0.1,/*...your image data...*/,0.23]}' http://localhost:8000/
-    ```
-    The `[0.1,/*...your image data...*/,0.23]` is the flattened image, which shall contain 3072 elemnts. And then you will get the response:
-    ```
-    {
+4. Call the server.  The following Python script prints an image, say, `img.png`
+   ```python
+   import cv2
+   import numpy as np
+
+   img = cv2.imread("img.png")
+   img = np.swapaxes(img, 1, 2)
+   img = np.swapaxes(img, 1, 0)
+   arr = img.flatten()
+   arr = arr / 255.0
+   print arr
+   ```
+   You can paste the result in the following command
+   ```bash
+   curl -v -H "Content-Type: application/json" -X POST -d '{"image":[/*your image goes here*/]}' http://localhost:8000/
+   ```
+   and a valid response would look like
+   ```
+   {
       "code": 0,
       "data": [
         [
@@ -124,69 +132,47 @@ The model's response the possibilities of the image belonging to each class.
         ]
       ],
       "message": "success"
-    }
-    ```
-    You can find out that the infernce result is 'car' (label 3).
+   }
+   ```
+
 
 ## Sentiment Classification
-### Introduction
-model for [sentiment classification](https://github.com/PaddlePaddle/book/tree/develop/06.understand_sentiment)
 
-### Download
+
+The PaddlePaddle program that trains this model comes from [Chapter 6](https://github.com/PaddlePaddle/book/tree/develop/06.understand_sentiment) of the [PaddlePaddle book](github.com/paddlepaddle/book).
+
+We can download the following files to get a pre-trained model:
+
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/param.tar)
-- [word dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/word_dict.tar)
+- [dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/06.understand_sentiment/word_dict.tar)
 
-### Usage
-This is a CNN classification model, trained by the [IMDB dataset](http://ai.stanford.edu/~amaas/data/sentiment/).
 
-To do inference, this model takes a sequence of word indexes as input and then outputs possibilities of the sentiment being positive or negative.
+The training data is the [IMDB dataset](http://ai.stanford.edu/~amaas/data/sentiment/).  This model takes a sequence of word indexes as an input and outputs possibilities of the sentiment being positive or negative.
 
-For example, we have a sentence:
-```
-I like it.
-```
-There are three words in this sentence. By looking up the word dictionary provided above, we get their word index respectively: 8, 37, 7.
+We can run a PaddlePaddle server instance in a Docker container to serve this model:
 
-```
-i --> 8
-like --> 37
-it --> 7
-```
-Then we put the sequence `[8, 37, 7]` into the model, and the model will response:
-
-```
-0.9999890327453613,
-1.0963042768707965e-05
-```
-
-The first number is the possibility of this sentence sentiment is positive, and the second one is the possibility of being negative. Obviously, this sentence shows positive sentiment.
-
-### Integrate With The Inference Server
 1. Download the topology and parameter files through the links above, and copy them to the current directory.
 
-2. Run the following command to start the server (you can stop and remove the server by command `docker rm -f paddle_serve`)
+2. Run the server
     ```bash
-    docker run --name 06_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
+    docker run --name my_svr -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
     ```
-    The `06_serve` is the name of the lanched docker, you can use any other name you like as long as there's no conflict with running ones.
 
-3. Test the server is up and running
+3. Check that the server is up and running
     ```bash
-    docker logs 06_serve
+    docker logs my_svr
     ```
-    If you see the message like this without any error logs:
+    should print something like
     ```
     I0915 19:56:44.282585    66 Util.cpp:166] commandline:  --use_gpu=False
     ```
-    the service is running well.
 
-4. Use the server
-    You need to convert words to their indexes by yourself. Then you can send them to the server:
+4. Call the server.  According to the above dictionary, words in the sentence "I like it" corresponds to indices 8, 37, 7.  We can send this sentence to the server by running:
     ```bash
     curl -v -H "Content-Type: application/json" -X POST -d '{"word":[8,37,7]}' http://localhost:8000/
     ```
-    The `8,37,7` are indexes of `i like it`. And then you will get the response:
+    The response should look like:
     ```
     {
       "code": 0,
@@ -199,120 +185,102 @@ The first number is the possibility of this sentence sentiment is positive, and 
       "message": "success"
     }
     ```
-    You can find the inference result from field `data`.
+
 
 ## Machine Translation
-model for [machine translation](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation)
+
+The PaddlePaddle program that trains the model comes from [Chapter 8](https://github.com/PaddlePaddle/book/tree/develop/08.machine_translation) of the [PaddlePaddle book](github.com/paddlepaddle/book).
+
+We can download the following files to get a pre-trained model:
+
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/param.tar)
 - [source dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/src_dict.txt)
 - [target dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/trg_dict.txt)
 
-The provided model is trained on the WMT-14 dataset (French to English) and got a BLUE score of 26.92, both the source and target dictionaries have 30000 words.
+The training dataset is the WMT-14 dataset (French to English) and got a BLUE score of 26.92.  Both the source and target dictionaries have 30000 words.
 
-To use the model directly, one can deploy a Docker-based server locally, that's slow but usable. 
+We can run the PaddlePaddle server in a Docker container:
 
-1. Download the file listed above; you can use `wget <url>` to get them local.
-2. Run the following command to start a server
-```
-docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
-```
-that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.
+1. Download the model files to the current directory.
+2. Run the server
+   ```
+   docker run --name my_svr -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
+   ```
 
-3. This Machine Translation model can translate a sentence in French to English one, so
-
-   1.  Get a French sentence, transform it into a list of word indices according to the source dictionary.
-   1.     For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
-   1.     Send request to server, let's take a Python code snippet for example
-
-```python
-import requests
-r = requests.post("http://127.0.0.1:8000/",
-                               json={'source_language_word': [12, 169, 22, 631 ]})
-
-response = eval(r.text)
-beam_result = response['data']
-```
-    
-   1. Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
+3. Call the server.  For example, according to the source dictionary, words in the sentence  "le temps est très bon" corresponds to word ID array `[12, 169, 22, 631]`.  We can send this array to the server:
+   ```python
+   import requests
+   r = requests.post("http://127.0.0.1:8000/",
+                     json={'source_language_word': [12, 169, 22, 631 ]})
+   response = eval(r.text)
+   beam_result = response['data']
+   ```
+   To process the beam search result, we can use this script [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437).
 
 
 ## Recognize Digits
-if you are in a hurry, you can check out the demo code in [RecognizeDigits](https://github.com/dzhwinter/MITHackthonRecognizeDigitsDemo)
 
-Our pretrained model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits)
-- [Topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
-- [Parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
+The PaddlePaddle program that trains this model comes from [Chapter 2](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits) of the [PaddlePaddle book](github.com/paddlepaddle/book).
 
-The model is trained by [mnist](http://yann.lecun.com/exdb/mnist/) dataset. 
+We can download the following files to get a pre-trained model:
+- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
+- [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
 
-- Input
+The training dataset is the [MNIST](http://yann.lecun.com/exdb/mnist/) dataset, where each image is a handwritten gray-scale digit, cropped into 28x28 pixels.
 
-Input image is handwritten digits gray image, its size should be resized or cropped as 28x28 pixels.
+We can run a PaddlePaddle server instance in a Docker container to serve this model.
+1. Download model files to the current directory.
+1. Run the server
+   ```bash
+   nvidia-docker run --name recog_digits_serv -d -v $PWD:/data -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+   ```
+1. Call the server.  If you want to test if service is started success through [curl](https://github.com/curl/curl), you can paste this command into terminal
+   ```shell
+   curl -v -H "Content-Type: application/json" -X POST -d '{"img":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]} http://localhost:8000/'
+   ```
+   You should see something like the following
+   ```
+   {
+   "code": 0,
+   "data": [
+   [
+   0.03862910717725754,
+   0.5247572064399719,
+   0.04542972892522812,
+   0.02226484753191471,
+   0.09190762042999268,
+   0.01627335511147976,
+   0.04605291783809662,
+   0.13657279312610626,
+   0.04367228224873543,
+   0.03444007411599159
+   ]
 
-- Output
+   ],
+   "message": "success"
 
-The inference service will tell the number in the image.
+   }
+   ```
 
-- Inference Service Setup
-
-You can use docker command to set up a fresh inference service for yourself through
-```shell
-wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/param.tar
-wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/inference_topology.pkl
-nvidia-docker run --name recog_digits_serv -d -v $PWD:/data -p 8100:80 -e WITH_GPU=1 paddlepaddle/book:serve
-```
-It will download the model necessary files, namely, inference topology and parameters. Then start a docker daemon for inference service. The service API is "http://localhost:8100".
-If you want to test if service is started success through [curl](https://github.com/curl/curl), you can paste this command into terminal
-```shell
-curl -v -H "Content-Type: application/json" -X POST -d '{"img":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]} http://localhost:8100/'
-```
-Then you will get response of 
-```
-{
-"code": 0,
-"data": [
-[
-0.03862910717725754,
-0.5247572064399719,
-0.04542972892522812,
-0.02226484753191471,
-0.09190762042999268,
-0.01627335511147976,
-0.04605291783809662,
-0.13657279312610626,
-0.04367228224873543,
-0.03444007411599159
-]
-
-],
-"message": "success"
-
-}
-```
-If you want to build a real application server. The request format is
-``` shell
-{
-"img": image_flatten_to_list
-}
-```
 
 ## Object Detection
 
+The PaddlePaddle program that trains this model is the [PaddlePaddle model bank](https://github.com/PaddlePaddle/models/tree/develop/ssd).
+
 ![alt](https://github.com/reyoung/MITHackthonDetectionDemo/raw/master/result.jpg)
 
-If you hurry, check out the [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
+Feel free to check out this [demo](https://github.com/reyoung/MITHackthonDetectionDemo).
 
-Here are the model files for `Object Detection`.
+We can download the following files to get pre-trained model:
+- [parameters](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar)
+- [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl)
 
-* [param.tar](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar)
-* [inference_topology.pkl](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl)
+The training dataset is the PASCAL VOC dataset
+- http://host.robots.ox.ac.uk/pascal/VOC/voc2007/index.html
+- http://host.robots.ox.ac.uk/pascal/VOC/voc2012/index.html
 
-That model is trained by `PASCAL VOC` dataset([1](http://host.robots.ox.ac.uk/pascal/VOC/voc2007/index.html), [2](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/index.html)).
-
-The mean pixels of RGB channels are `[104, 117, 124]`. The input image should be resized or cropped as `300 x 300` pixels. 
-
-The labels of detection are:
+The labels include:
 
 | class | label |
 | --- | --- |
@@ -339,28 +307,27 @@ The labels of detection are:
 | tvmonitor | 20 |
 
 
-To start a inference server, the `nvidia-docker` must be used. The commands are
+We can run a PaddlePaddle server in a Docker container to serve this model.  This model uses some layers that don't have CPU-only implementations, so we will have to run the server on a CUDA GPU computer:
 
 ```bash
-#!/bin/bash
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/param.tar
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/SSD/inference_topology.pkl
-nvidia-docker run --name detection_serv -d -v $PWD:/data -p 9000:80 -e WITH_GPU=1 paddlepaddle/book:serve
+nvidia-docker run --name my_svr -d -v $PWD:/data -p 8000:80 -e WITH_GPU=1 paddlepaddle/book:serve
 ```
 
-It will start a restful HTTP service on `0.0.0.0:9000`. The api uri is `/`. 
 
-The request is a json object, which looks like
+We can send an image to this server to get its predicted labels.  Because images in the training dataset have mean pixels values 104, 117, and 124 for the RGB channels respectively, we'd need to shift RGB values of the input image and normalized in the range [0.0, 1.0].  Also, the input image should be resized or cropped as `300 x 300` pixels.
 
+The server accepts a JSON of the processed the input image:
 ```json
 {
   "image": [ -104, 108, 112, ...]
 }
 ```
 
-The `image` field is a `300 x 300` images which is flatten in one dimemsion array. The pixels of each channel is minused by mean values, i.e., `[104, 117, 124]`.
+The `image` field should contain 3x300x300 values.
 
-The sample program are 
+The following sample program loads, resizes, normalizes, and flattens an image and sends the result to the server for recognition:
 
 ```python
 import numpy as np
@@ -369,7 +336,7 @@ from PIL import Image
 import json
 
 # Change to your backend URL
-BACKEND_URL = "http://127.0.0.1:9000"
+BACKEND_URL = "http://127.0.0.1:8000"
 
 img = Image.open("test.jpg")
 # Resize or crop to 300 x 300
@@ -383,12 +350,11 @@ img = np.swapaxes(img, 1, 0)
 img = (np.array(img) - mean).flatten()
 req = {"image": img.tolist()}
 
-
 req = requests.request("POST", url=BACKEND_URL, json=req)
 print json.dumps(req.json())
 ```
 
-The response json should be like this
+It should print something like the following:
 
 ```json
 {
@@ -410,31 +376,12 @@ The response json should be like this
 }
 ```
 
-The response contains `message` and `code` for status. The `data` is a array of `7 dimension array`. Each 7 dimension array should be
+The response includes status `message` and `code`. The `data` field is an array of 7-vectors, where each vector corresponds to a detected object, and include the following seven elements:
 
-```text
-0 -- instance num, always be zero
-3 -- detection label. 3 means the `3+1` of the labels, i.e., bird
-0.0138 -- confidence score. Higher is better.
-0.914 -- x (image width) min position. i.e. 300 * 0.914 pixel
-0.604 -- y (image height) mix position. i.e. 300 * 0.614 pixel
-1 -- x (image width) max position. i.e. 300 * 1 pixel
-0.724 -- y (image height) max position. i.e. 300 * 0.724 pixel
-```
-
-You can find the sample [demo code here](https://github.com/reyoung/MITHackthonDetectionDemo).
-
-### Integrate With The Inference Server
-
-1. Download the topology and parameter files from the links above, and copy them to the current directory.
-1. Run the following command to start the server (you can stop the server by command `docker rm -f paddle_serve`)
-    ```bash
-    docker run --name paddle_serve -v `pwd`:/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
-    ```
-1. Test the server is up and running
-    ```bash
-    curl -v -H "Content-Type: application/json" -X POST -d '{"img":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}' http://localhost:8000/
-    ```
-
-1. Test the server with Python
-https://github.com/PaddlePaddle/book/blob/develop/02.recognize_digits/client/client.py
+1. Always be zero.
+1. A detected label. Please be aware that 0 means background.
+1. The confidence score.  The higher, the more confident.
+1. The x-axis of the upper-left position of the detected object.
+1. The y-axis of the upper-left position of the detected object.
+1. The x-axis of the bottom-right position of the detected object.
+1. The y-axis of the bottom-right position of the detected object.

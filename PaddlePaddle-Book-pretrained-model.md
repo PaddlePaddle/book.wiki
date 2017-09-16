@@ -2,10 +2,68 @@
 for how to use model for inference, please refer [here](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md)
 
 ## word2vec
+## word2vec
 model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)
+
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/param.tar)
 - [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
+- [embedding_table](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table)
+
+### Introduction
+
+This word2voctor is trained with Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset), with:
+
+* [dict_size](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict) = 2073
+* [embedding_table_shape](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table) = 2073 * 32
+
+We use a 32 length vector to represent the 2073 words in the [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
+
+For example, the vector for `car` is
+```
+[ 0.0400588  -0.07227257 -0.01008025  0.0412856   0.05236901 -0.00305629
+ -0.02562075  0.05809544 -0.0983207  -0.03831381 -0.02165721 -0.00594471
+ -0.0108737  -0.02008658  0.00881707 -0.03615035  0.04222725  0.00186376
+ -0.0141009  -0.07444919 -0.00793488 -0.01114874 -0.00760582 -0.10598755
+  0.05497584 -0.03173126 -0.00453009  0.03014629 -0.00127008 -0.00617066
+  0.06817502 -0.04245808]
+```
+
+### Demo code
+We can get the Cosine Similarity of two words to judge if they have some relation or not.
+
+```python
+from scipy import spatial
+import numpy
+
+def load_dict_and_embedding():
+    word_dict = dict()
+    with open("word_dict", "r") as f:
+        for line in f:
+            key, value = line.strip().split(" ")
+            word_dict[key] = value
+
+    embeddings = numpy.loadtxt("embedding_table", delimiter=",")
+    return word_dict, embeddings
+
+# load word dict and embedding table
+word_dict, embedding_table = load_dict_and_embedding()
+ 
+print(spatial.distance.cosine(embedding_table[word_dict['car']], embedding_table[word_dict['world']]))
+print(spatial.distance.cosine(embedding_table[word_dict['say']], embedding_table[word_dict['talking']]))
+```
+
+The result will be:
+
+```text
+# car vs world
+0.0698071067872
+# say vs talking
+0.583393289346
+```
+
+That means `car` and `world` have little relationship with each other
+
 
 ## Image Classification
 ### Introduction

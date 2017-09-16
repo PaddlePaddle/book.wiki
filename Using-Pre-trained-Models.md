@@ -5,31 +5,22 @@ This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/R
 We provide more models that you can use to create innovative application.  Here they are
 
 ## 1. word2vec
-model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)
+
+The PaddlePaddle program that trains the model is from [Chapter 4](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec) of the PaddlePaddle book.
+
+For a pre-trained model, please download the following files:
 
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/param.tar)
 - [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
 - [embedding_table](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table)
 
-### Introduction
+This models is trained from the Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset), with the following configuration:
 
-This word2voctor is trained with Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset), with:
+* dictionary size = 2073
+* hidden factor size = 32
 
-* [dict_size](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict) = 2073
-* [embedding_table_shape](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table) = 2073 * 32
-
-We use a 32 length vector to represent the 2073 words in the [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
-
-For example, the vector for `car` is
-```
-[ 0.0400588  -0.07227257 -0.01008025  0.0412856   0.05236901 -0.00305629
- -0.02562075  0.05809544 -0.0983207  -0.03831381 -0.02165721 -0.00594471
- -0.0108737  -0.02008658  0.00881707 -0.03615035  0.04222725  0.00186376
- -0.0141009  -0.07444919 -0.00793488 -0.01114874 -0.00760582 -0.10598755
-  0.05497584 -0.03173126 -0.00453009  0.03014629 -0.00127008 -0.00617066
-  0.06817502 -0.04245808]
-```
+so that the learned model represent each of the 2073 word in the dictionary by a vector of 32 float values.
 
 ### Demo code
 We can get the Cosine Similarity of two words to judge if they have some relation or not.

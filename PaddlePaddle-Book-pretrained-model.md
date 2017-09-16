@@ -226,15 +226,19 @@ if you are in a hurry, you can check out the demo code in [RecognizeDigits](http
 Our pretrained model for [Recognize Digits](https://github.com/PaddlePaddle/book/tree/develop/02.recognize_digits)
 - [Topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/inference_topology.pkl)
 - [Parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/param.tar)
+
 The model is trained by [mnist](http://yann.lecun.com/exdb/mnist/) dataset. 
 
 - Input
+
 Input image is handwritten digits gray image, its size should be resized or cropped as 28x28 pixels.
 
 - Output
+
 The inference service will tell the number in the image.
 
 - Inference Service Setup
+
 You can use docker command to set up a fresh inference service for yourself through
 ```shell
 wget https://s3.us-east-2.amazonaws.com/models.paddlepaddle/02.recognize_digits/param.tar

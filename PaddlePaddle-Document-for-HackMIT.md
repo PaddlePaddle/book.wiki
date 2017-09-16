@@ -25,6 +25,16 @@ For those of you using Jupyter notebooks (previously iPython notebooks), Paddle 
 ## Pretrained-Models
 https://github.com/PaddlePaddle/book/wiki/Using-Pre-trained-Models
 
+## End-to-End MNIST Demo
+The code and the documentation for this portion lives [here](https://github.com/PaddlePaddle/book/tree/develop/mnist-client).
+
+## PaddlePaddle Inference Server Example
+
+https://github.com/PaddlePaddle/book/tree/develop/serve
+
+## Usage of Python API
+* Data Type http://doc.paddlepaddle.org/doc/api/v2/data.html 
+
 ## How to Train Model With Paddle Book Docker Image
 1. pull and run the docker image
 
@@ -71,14 +81,3 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
     `ssh -i hackmit-paddlepaddle-1.pem ubuntu@10.254.142.33`
 
 4. Once logged in, you will be able to run `docker` and `nvidia-docker`.
-
-
-## End-to-End MNIST Demo
-The code and the documentation for this portion lives [here](https://github.com/PaddlePaddle/book/tree/develop/mnist-client).
-
-## PaddlePaddle Inference Server Example
-
-https://github.com/PaddlePaddle/book/tree/develop/serve
-
-## Usage of Python API
-* Data Type http://doc.paddlepaddle.org/doc/api/v2/data.html 

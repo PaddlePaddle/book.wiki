@@ -210,7 +210,7 @@ model for [machine translation](https://github.com/PaddlePaddle/book/tree/develo
 
 The provided model is trained on the WMT-14 dataset (French to English) and got a BLUE score of 26.92, both the source and target dictionaries have 30000 words.
 
-To use the model directly, one can deploy a Docker-based server locally, that's slow but usable. 
+To use the model directly, one can deploy a Docker-based server locally, that's slow but usable. 
 
 1. Download the file listed above; you can use `wget <url>` to get them local.
 2. Run the following command to start a server
@@ -229,8 +229,10 @@ that will start a server called `xxx_serve` and it will start a service listenin
 
 ```python
 import requests
+# NOTE the head and tail of a list should be 0 and 1 which denote the
+# start and end of a sentence
 r = requests.post("http://127.0.0.1:8000/",
-                               json={'source_language_word': [12, 169, 22, 631 ]})
+                  json={'source_language_word': [0, 12, 169, 22, 631, 1]})
 response = eval(r.text)
 beam_result = response['data']
 ```

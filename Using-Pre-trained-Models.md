@@ -1,5 +1,6 @@
-## How to use model
-for how to use model for inference, please refer [here](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md)
+## A Complete Tutorial
+
+This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md) is a step-by-step guide on how to create an online handwriting recognition application using pre-trained PaddlePaddle models.
 
 ## word2vec
 model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)

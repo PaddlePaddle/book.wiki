@@ -1,8 +1,10 @@
 ## A Complete Tutorial
 
-This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md) is a step-by-step guide on how to create an online handwriting recognition application using pre-trained PaddlePaddle models.
+This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md) is a step-by-step guide on how to create an online handwriting recognition application using a pre-trained MNIST model.
 
-## word2vec
+We provide more models that you can use to create innovative application.  Here they are
+
+## 1. word2vec
 model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)
 
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)

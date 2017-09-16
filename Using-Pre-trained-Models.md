@@ -236,6 +236,15 @@ beam_result = response['data']
 ```
    1. Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
 
+and finally, you should get some results like
+
+```
+<s> le temps est bon <e>
+0th 0.058041  Time is good . <e>
+1th 0.051606  time is good . <e>
+2th 0.015649  the time is good . <e>
+```
+
 
 ## Recognize Digits
 if you are in a hurry, you can check out the demo code in [RecognizeDigits](https://github.com/dzhwinter/MITHackthonRecognizeDigitsDemo)

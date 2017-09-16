@@ -12,15 +12,12 @@ For a pre-trained model, please download the following files:
 
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)
 - [parameter](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/param.tar)
-- [word dict](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
-- [embedding_table](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table)
+- [dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/word_dict)
+- [embedding table](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/embedding_table)
 
-This models is trained from the Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset), with the following configuration:
+We use the Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset).  There are 2073 words in the dictionary.
 
-* dictionary size = 2073
-* hidden factor size = 32
-
-so that the learned model represent each of the 2073 word in the dictionary by a vector of 32 float values.
+The learned model, or the embedding table, which was extracted from parameters, represents each of the 2073 word by a vector of 32 float values.
 
 ### Demo code
 We can get the Cosine Similarity of two words to judge if they have some relation or not.

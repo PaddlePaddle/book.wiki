@@ -62,6 +62,7 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
 
     `ssh -i hackmit-paddlepaddle-1.pem ubuntu@10.254.142.33`
 
+4. Once logged in, you will be able to run `docker` and `nvidia-docker`.
 
 ## Pretrained-Models
 https://github.com/PaddlePaddle/book/wiki/Using-Pre-trained-Models

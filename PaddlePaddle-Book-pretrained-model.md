@@ -2,7 +2,6 @@
 for how to use model for inference, please refer [here](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md)
 
 ## word2vec
-## word2vec
 model for [word2vec](https://github.com/PaddlePaddle/book/tree/develop/04.word2vec)
 
 - [topology](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/04.word2vec/inference_topology.pkl)

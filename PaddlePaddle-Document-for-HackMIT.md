@@ -21,6 +21,10 @@ Paddle requires Docker to manage dependencies and load models.
 
 For those of you using Jupyter notebooks (previously iPython notebooks), Paddle provides an interactive [book](https://github.com/PaddlePaddle/book) where the tutorials can be run.
 
+
+## Pretrained-Models
+https://github.com/PaddlePaddle/book/wiki/Using-Pre-trained-Models
+
 ## How to Train Model With Paddle Book Docker Image
 1. pull and run the docker image
 
@@ -68,8 +72,6 @@ For general instructions on using connecting EC2 instance, please refer to AWS's
 
 4. Once logged in, you will be able to run `docker` and `nvidia-docker`.
 
-## Pretrained-Models
-https://github.com/PaddlePaddle/book/wiki/Using-Pre-trained-Models
 
 ## End-to-End MNIST Demo
 The code and the documentation for this portion lives [here](https://github.com/PaddlePaddle/book/tree/develop/mnist-client).

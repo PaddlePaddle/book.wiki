@@ -234,6 +234,7 @@ that will start a server called `xxx_serve` and it will start a service listenin
     3.1 Get a French sentence, transform it into a list of word indices according to the source dictionary.
     3.2 For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
     3.3 Send request to server, let's take a Python code snippet for example
+
 ```python
 import requests
 r = requests.post("http://127.0.0.1:8000/",

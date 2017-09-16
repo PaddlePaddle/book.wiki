@@ -231,6 +231,7 @@ docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepa
 ```
 that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.
 3. This Machine Translation model can translate a sentence in French to English one, so
+
     3.1 Get a French sentence, transform it into a list of word indices according to the source dictionary.
     3.2 For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
     3.3 Send request to server, let's take a Python code snippet for example

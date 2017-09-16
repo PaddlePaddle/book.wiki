@@ -220,6 +220,31 @@ model for [machine translation](https://github.com/PaddlePaddle/book/tree/develo
 - [source dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/src_dict.txt)
 - [target dictionary](https://s3.us-east-2.amazonaws.com/models.paddlepaddle/08.machine_translation/trg_dict.txt)
 
+The provided model is trained on the WMT-14 dataset (French to English) and got a BLUE score of 26.92, both the source and target dictionaries have 30000 words.
+
+To use the model directly, one can deploy a Docker-based server locally, that's slow but usable. 
+
+1. Download the file listed above; you can use `wget <url>` to get them local.
+2. Run the following command to start a server
+```
+docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
+```
+that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.
+3. This Machine Translation model can translate a sentence in French to English one, so
+    3.1 Get a French sentence, transform it into a list of word indices according to the source dictionary.
+    3.2 For example, "le temps est très bon" will be transformed to `[12, 169, 22, 631]`
+    3.3 Send request to server, let's take a Python code snippet for example
+```python
+import requests
+r = requests.post("http://127.0.0.1:8000/",
+                               json={'source_language_word': [12, 169, 22, 631 ]})
+
+response = eval(r.text)
+beam_result = response['data']
+```
+    3.4 Parse the result of the beam search, reference [req.py](https://gist.github.com/Superjom/04cf4be0178cee3672ee45b02b6c6437) for details.
+
+
 ## Recognize Digits
 if you are in a hurry, you can check out the demo code in [RecognizeDigits](https://github.com/dzhwinter/MITHackthonRecognizeDigitsDemo)
 

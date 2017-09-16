@@ -1,13 +1,12 @@
-      * [Prizes]()
-      * [PaddlePaddle Introduction]()
-         * [Recent Work]()
-      * [Pre-req: Install and use Docker]()
-      * [Pretrained-Models]()
-      * [End-to-End MNIST Demo]()
-      * [PaddlePaddle Inference Server Example]()
-      * [Usage of Python API]()
-      * [How to Train Model With Paddle Book Docker Image]()
-      * [How to use GPU resource on AWS]()
+* [Prizes]()
+* [PaddlePaddle Introduction]()
+* [Pre-req: Install and use Docker]()
+* [Pretrained-Models]()
+* [End-to-End MNIST Demo]()
+* [PaddlePaddle Inference Server Example]()
+* [Usage of Python API]()
+* [How to Train Model With Paddle Book Docker Image]()
+* [How to use GPU resource on AWS]()
 
 ## Prizes
 

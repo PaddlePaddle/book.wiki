@@ -216,7 +216,7 @@ To use the model directly, one can deploy a Docker-based server locally, that's 
 2. Run the following command to start a server
 
 ```
-docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 paddlepaddle/book:serve
+docker run --name xxx_serve -v $(pwd):/data -d -p 8000:80 -e WITH_GPU=0 -e OUTPUT_FIELD=prob,id paddlepaddle/book:serve
 ```
 
 that will start a server called `xxx_serve` and it will start a service listening on port `8000`, change a port if the port conflicts.

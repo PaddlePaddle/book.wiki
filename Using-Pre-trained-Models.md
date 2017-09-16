@@ -17,10 +17,9 @@ For a pre-trained model, please download the following files:
 
 We use the Peen Treebank (PTB) (Tomas Mikolov’s pre-processed version) [dataset](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.md#dataset).  There are 2073 words in the dictionary.
 
-The learned model, or the embedding table, which was extracted from parameters, represents each of the 2073 word by a vector of 32 float values.
+The learned model, or the embedding table, which was extracted from parameters, represents each of the 2073 words by a vector of 32 float values.
 
-### Demo code
-We can get the Cosine Similarity of two words to judge if they have some relation or not.
+Given the learned embedding table, we can compute cosine similarity of two words:
 
 ```python
 from scipy import spatial
@@ -43,8 +42,6 @@ print(spatial.distance.cosine(embedding_table[word_dict['car']], embedding_table
 print(spatial.distance.cosine(embedding_table[word_dict['say']], embedding_table[word_dict['talking']]))
 ```
 
-The result will be:
-
 ```text
 # car vs world
 0.0698071067872
@@ -52,7 +49,7 @@ The result will be:
 0.583393289346
 ```
 
-That means `car` and `world` have little relationship with each other
+We see that "car" and "world" are less correlated, but "say" and "talk" are highly correlated.
 
 
 ## Image Classification

@@ -1,3 +1,14 @@
+      * [Prizes]()
+      * [PaddlePaddle Introduction]()
+         * [Recent Work]()
+      * [Pre-req: Install and use Docker]()
+      * [Pretrained-Models]()
+      * [End-to-End MNIST Demo]()
+      * [PaddlePaddle Inference Server Example]()
+      * [Usage of Python API]()
+      * [How to Train Model With Paddle Book Docker Image]()
+      * [How to use GPU resource on AWS]()
+
 ## Prizes
 
 At HackMIT, we are looking for winning teams that successfully employ Paddle as part of their application or development process. To be considered for the grand prize, please be prepared to have git commit logs or other evidence showing that all the code was written during the event, and that Paddle is used.

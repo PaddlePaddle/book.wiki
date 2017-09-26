@@ -1,5 +1,5 @@
 * [Prizes](#prizes)
-* [PaddlePaddle Introduction](#paddlepaddle)
+* [PaddlePaddle Introduction](#paddlepaddle-introduction)
 * [Pre-req: Install and use Docker](install-and-use-docker)
 * [Pretrained-Models](pretrained-models)
 * [End-to-End MNIST Demo](end-to-end-mnist-demo)

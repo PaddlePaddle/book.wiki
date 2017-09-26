@@ -1,6 +1,6 @@
 * [Prizes](#prizes)
 * [PaddlePaddle Introduction](#paddlepaddle-introduction)
-* [Pre-req: Install and use Docker](#pre-req:install-and-use-docker)
+* [Pre-req: Install and use Docker](#pre-req-install-and-use-docker)
 * [Pretrained-Models](#pretrained-models)
 * [End-to-End MNIST Demo](#end-to-end-mnist-demo)
 * [PaddlePaddle Inference Server Example](#paddlepaddle-inference-server-example)

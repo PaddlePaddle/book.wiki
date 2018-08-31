@@ -1,3 +1,5 @@
+**This document is no longer maintained.**
+
 ## A Complete Tutorial
 
 This [tutorial](https://github.com/PaddlePaddle/book/blob/develop/mnist-client/README.md) is a step-by-step guide on how to create an online handwriting recognition application using a pre-trained MNIST model.

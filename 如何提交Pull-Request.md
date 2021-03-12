@@ -1,6 +1,6 @@
 ## 1、Fork仓库
 
-跳转到[PaddlePaddle/book](https://github.com/Paddle/book)页面，然后点击右上角的`Fork`按钮，将会生成一个在自己目录下的Github仓库，`https://github.com/YOUR USERNAME/book`。
+跳转到[PaddlePaddle/book](https://github.com/PaddlePaddle/book)页面，然后点击右上角的`Fork`按钮，将会生成一个在自己目录下的Github仓库，`https://github.com/YOUR USERNAME/book`。
 
 ## 2、克隆仓库到本地
 
@@ -11,7 +11,7 @@ $ cd book
 
 ## 3、同步PaddlePaddle/book主仓库更新
 
-本步骤主要是用于将主库`PaddlePaddle/Paddle`中已发生的更新内容同步到自己的本地仓库中。
+本步骤主要是用于将主库`PaddlePaddle/book`中已发生的更新内容同步到自己的本地仓库中。
 
 1）首先，我们先进入到我们的本地仓库目录
 
